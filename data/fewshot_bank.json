@@ -1,0 +1,58 @@
+[
+  {
+    "id": "rag-001",
+    "tipo": "rag",
+    "pregunta": "Qué es la alta disponibilidad en una infraestructura de TI?",
+    "contexto": "FRAGMENTOS:\n[ejemplo.pdf, p. 1] La alta disponibilidad se logra con redundancia y failover automático.",
+    "respuesta": "**Definición**\nLa alta disponibilidad reduce el tiempo de caída mediante redundancia y failover automático [ejemplo.pdf, p. 1].\n\n**Idea clave**\nSe diseña eliminando puntos únicos de falla."
+  },
+  {
+    "id": "rag-002",
+    "tipo": "rag",
+    "pregunta": "Para qué sirve un balanceador de carga?",
+    "contexto": "FRAGMENTOS:\n[ejemplo.pdf, p. 2] Un balanceador distribuye el tráfico entre varios servidores.",
+    "respuesta": "**Función**\nDistribuye el tráfico entre servidores para evitar sobrecarga y mejorar disponibilidad [ejemplo.pdf, p. 2]."
+  },
+  {
+    "id": "rag-003",
+    "tipo": "rag",
+    "pregunta": "Cuál fue la causa de un incidente de nube que no aparece en los documentos?",
+    "contexto": "FRAGMENTOS:\n[ejemplo.pdf, p. 3] Texto no relacionado.",
+    "respuesta": "No encontré esto en el corpus."
+  },
+  {
+    "id": "her-004",
+    "tipo": "herramienta",
+    "pregunta": "Cuánto downtime permite un 99.9% de disponibilidad?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 99.9% de disponibilidad, la caída máxima es: dia: 1.4 min, semana: 10.1 min, mes: 43.2 min, anio: 8.76 h.",
+    "respuesta": "**Resultado (herramienta SLA)**\n- Día: 1.4 min\n- Semana: 10.1 min\n- Mes: 43.2 min\n- Año: 8.76 h\n\nUn 99.9% (tres nueves) permite menos de 9 horas de caída al año."
+  },
+  {
+    "id": "her-005",
+    "tipo": "herramienta",
+    "pregunta": "Dos servidores en paralelo de 99% cada uno, qué disponibilidad dan?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en paralelo de [99, 99]: 99.99%.",
+    "respuesta": "**Resultado (herramienta SLA)**\nDisponibilidad en paralelo: 99.99%.\n\nLa redundancia reduce la probabilidad de que ambos fallen a la vez."
+  },
+  {
+    "id": "her-006",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la disponibilidad con 150% de uptime",
+    "contexto": "ERROR DE HERRAMIENTA: disponibilidad debe estar entre 0 y 100 (recibido: 150.0). Pide al usuario los datos correctos.",
+    "respuesta": "El valor no es válido: la disponibilidad debe estar entre 0 y 100. ¿Puedes indicarme un porcentaje correcto?"
+  },
+  {
+    "id": "dir-007",
+    "tipo": "directa",
+    "pregunta": "Hola",
+    "contexto": "",
+    "respuesta": "¡Hola! Puedo responder preguntas de Infraestructura de TI con base en mi corpus y calcular disponibilidad/SLA."
+  },
+  {
+    "id": "dir-008",
+    "tipo": "directa",
+    "pregunta": "Qué receta me recomiendas para la cena?",
+    "contexto": "",
+    "respuesta": "Solo puedo ayudarte con temas de Infraestructura de TI. ¿Quieres consultar algo de eso?"
+  }
+]

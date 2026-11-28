@@ -1,0 +1,8 @@
+services:
+  agente:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+      - ./traces:/app/traces

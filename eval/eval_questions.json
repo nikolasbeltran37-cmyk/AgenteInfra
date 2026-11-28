@@ -1,0 +1,3 @@
+[
+  {"id": "ev-01", "pregunta": "(escribe una pregunta cuya respuesta esté en tu corpus)", "respuesta_esperada": "(respuesta)", "doc_fuente": "archivo.pdf", "ubicacion": "p. 3"}
+]
