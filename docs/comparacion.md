@@ -41,3 +41,5 @@ Las latencias promedio se calcularon con los diez valores guardados en `eval/res
 ## Resultado guardado
 
 Las respuestas completas y las latencias de cada pregunta están en `eval/resultados_comparacion.json`. No se repitió la comparación.
+
+> Después de la medición se detectó que el prompt de sistema provocaba una respuesta incorrecta en preguntas generales (cmp-10). Se corrigió con la regla 4. Los resultados oficiales corresponden al prompt original.
