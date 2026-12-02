@@ -1,0 +1,92 @@
+[
+  {
+    "id": "cmp-01",
+    "pregunta": "¿Cómo deberían relacionarse los Tiers del CSF con la metodología de gestión de riesgos de una organización?",
+    "tipo": "rag",
+    "con_banco": "Los Tiers deben complementar la metodología de gestión de riesgos de ciberseguridad de una organización en lugar de reemplazarla [nist_csf_2.pdf, p. 13].",
+    "sin_banco": "Los Tiers deben complementar la metodología de gestión de riesgos de seguridad cibernética de una organización en lugar de reemplazarla [nist_csf_2.pdf, p. 13]. Por ejemplo, una organización puede utilizarlos para comunicarse internamente como un punto de referencia para un enfoque de gestión de riesgos de seguridad cibernética a nivel de toda la organización [nist_csf_2.pdf, p. 13].",
+    "latencia_con": 1.51,
+    "latencia_sin": 1.62
+  },
+  {
+    "id": "cmp-02",
+    "pregunta": "¿Por qué aumentar el intervalo de tiempo puede reducir la proporción de tiempo que se pierde en cambios de contexto?",
+    "tipo": "rag",
+    "con_banco": "Para reducir el impacto del coste fijo del cambio de contexto, se puede aumentar el intervalo de tiempo (time slice). Al realizar la operación con menos frecuencia, el coste total se amortiza y se reduce el porcentaje de tiempo que se desperdicia en los cambios de contexto [ostep_virtualizacion2.pdf, p. 8].",
+    "sin_banco": "Aumentar el intervalo de tiempo (o *time slice*) permite reducir la proporción de tiempo perdido en cambios de contexto mediante una técnica llamada amortización [ostep_virtualizacion2.pdf, p. 8]. \n\nAl incurrir en el costo fijo del cambio de contexto con menos frecuencia (realizando la operación menos veces), se reduce el costo total para el sistema [ostep_virtualizacion2.pdf, p. 8]. Por ejemplo:\n* Si el intervalo de tiempo es de 10 ms y el costo de un cambio de contexto es de 1 ms, aproximadamente el 10% del tiempo se desperdicia en cambios de contexto [ostep_virtualizacion2.pdf, p. 8].\n* Si se incrementa el intervalo de tiempo a 100 ms, menos del 1% del tiempo se dedica a los cambios de contexto, logrando así amortizar dicho costo [ostep_virtualizacion2.pdf, p. 8].",
+    "latencia_con": 1.54,
+    "latencia_sin": 2.47
+  },
+  {
+    "id": "cmp-03",
+    "pregunta": "¿Cómo mejora la utilización del sistema al superponer una operación de entrada/salida con la ejecución de otro trabajo?",
+    "tipo": "rag",
+    "con_banco": "**Superposición de operaciones (Overlap)**\n- Iniciar una operación (como E/S) y cambiar a otro trabajo permite que la CPU sea utilizada por un proceso mientras otro espera, lo que mejora la utilización general y la eficiencia del sistema [ostep_virtualizacion2.pdf, p. 9].",
+    "sin_banco": "La superposición de operaciones (como realizar E/S de disco o enviar mensajes a máquinas remotas) permite iniciar dicha operación y luego cambiar a otro trabajo, lo que mejora la utilización general y la eficiencia del sistema [ostep_virtualizacion2.pdf, p. 9]. \n\nEspecíficamente, al incorporar la E/S:\n* Cuando un trabajo inicia una solicitud de E/S, queda bloqueado esperando su finalización y no utiliza la CPU; en ese momento, el planificador puede programar otro trabajo en la CPU [ostep_virtualizacion2.pdf, p. 9].\n* Tratando cada ráfaga de CPU como un trabajo independiente, se asegura que los procesos interactivos se ejecuten con frecuencia mientras los trabajos intensivos en CPU se ejecutan en segundo plano mientras los primeros esperan que se complete su E/S, logrando así una mejor utilización del procesador [ostep_virtualizacion2.pdf, p. 10].",
+    "latencia_con": 1.45,
+    "latencia_sin": 2.3
+  },
+  {
+    "id": "cmp-04",
+    "pregunta": "¿Qué deben comprender los miembros de los equipos de recuperación antes de ejecutar el plan?",
+    "tipo": "rag",
+    "con_banco": "Los miembros de los equipos de recuperación deben comprender claramente:\n- El objetivo del esfuerzo de recuperación del equipo [nist_800_34_contingencia.pdf, p. 40].\n- Los procedimientos individuales que el equipo ejecutará [nist_800_34_contingencia.pdf, p. 40].\n- Cómo las interdependencias entre los equipos de recuperación pueden afectar las estrategias generales [nist_800_34_contingencia.pdf, p. 40].",
+    "sin_banco": "Los miembros de los equipos de recuperación deben comprender claramente:\n\n* El objetivo del esfuerzo de recuperación del equipo [nist_800_34_contingencia.pdf, p. 40].\n* Los procedimientos individuales que el equipo ejecutará [nist_800_34_contingencia.pdf, p. 40].\n* Cómo las interdependencias entre los equipos de recuperación pueden afectar las estrategias generales [nist_800_34_contingencia.pdf, p. 40].\n* El propósito del plan de contingencia y los procedimientos necesarios para ejecutar la estrategia de recuperación [nist_800_34_contingencia.pdf, p. 40].\n* Las metas y procedimientos de otros equipos para facilitar la coordinación entre ellos [nist_800_34_contingencia.pdf, p. 40].",
+    "latencia_con": 1.39,
+    "latencia_sin": 1.62
+  },
+  {
+    "id": "cmp-05",
+    "pregunta": "Durante la respuesta a incidentes en contenedores, ¿por qué hay que identificar el proveedor de almacenamiento antes de examinar los archivos?",
+    "tipo": "rag",
+    "con_banco": "Durante la respuesta a incidentes en contenedores, se debe identificar el proveedor de almacenamiento específico porque los contenedores suelen utilizar un sistema de archivos en capas virtualizado desde el sistema operativo host, lo que hace que examinar directamente las rutas en los hosts normalmente solo revele el límite exterior de estas capas y no los archivos y datos dentro de ellas, requiriendo saber cómo examinar su contenido sin conexión (*offline*). [nist_800_190_contenedores.pdf, p. 45]",
+    "sin_banco": "Durante la respuesta a incidentes en contenedores, es necesario identificar el proveedor de almacenamiento específico porque los contenedores suelen utilizar un sistema de archivos en capas virtualizado desde el sistema operativo host. Examinar directamente las rutas en los hosts normalmente solo revela el límite exterior de estas capas, pero no los archivos y datos que se encuentran dentro de ellas, por lo que se debe comprender cómo examinar adecuadamente su contenido sin conexión [nist_800_190_contenedores.pdf, p. 45].",
+    "latencia_con": 1.76,
+    "latencia_sin": 1.65
+  },
+  {
+    "id": "cmp-06",
+    "pregunta": "¿Qué técnicas suelen usar las redes overlay para transportar de forma segura el tráfico entre contenedores?",
+    "tipo": "rag",
+    "con_banco": "El tráfico entre los nodos individuales en entornos contenerizados se enruta a través de una red overlay virtual, la cual suele estar gestionada por el orquestador y está cifrada [nist_800_190_contenedores.pdf, p. 27].",
+    "sin_banco": "No encontré esto en el corpus.",
+    "latencia_con": 1.29,
+    "latencia_sin": 0.95
+  },
+  {
+    "id": "cmp-07",
+    "pregunta": "Calcula el downtime anual máximo permitido por una disponibilidad del 99.9%.",
+    "tipo": "herramienta",
+    "con_banco": "**Resultado SLA**\n- Con 99.9% de disponibilidad, la caída máxima es: dia: 86.4 s, semana: 10.1 min, mes: 43.2 min, anio: 8.76 h. [Herramienta SLA]",
+    "sin_banco": "Con 99.9% de disponibilidad, el downtime anual máximo permitido es de **8.76 h** [sla, 1].",
+    "latencia_con": 1.22,
+    "latencia_sin": 1.24
+  },
+  {
+    "id": "cmp-08",
+    "pregunta": "Calcula la disponibilidad total en serie de cinco componentes con 99.99%, 99.98%, 99.97%, 99.96% y 99.95%.",
+    "tipo": "herramienta",
+    "con_banco": "**Resultado SLA**\n- Disponibilidad en serie de [99.99, 99.98, 99.97, 99.96, 99.95]: 99.850085%. [Herramienta SLA]",
+    "sin_banco": "El cálculo de la disponibilidad total en serie para los componentes mencionados es:\n\nLa disponibilidad en serie de [99.99, 99.98, 99.97, 99.96, 99.95] es **99.850085%**.",
+    "latencia_con": 1.36,
+    "latencia_sin": 1.66
+  },
+  {
+    "id": "cmp-09",
+    "pregunta": "Calcula la disponibilidad de tres componentes redundantes en paralelo con disponibilidades de 99.8%, 99.7% y 99.6%.",
+    "tipo": "herramienta",
+    "con_banco": "**Resultado SLA**\n- Disponibilidad en paralelo de [99.8, 99.7, 99.6]: 99.999998%. [Herramienta SLA]",
+    "sin_banco": "A continuación se presenta el resultado del cálculo de disponibilidad para los tres componentes redundantes en paralelo:\n\nDisponibilidad en paralelo de [99.8, 99.7, 99.6]: 99.999998%.",
+    "latencia_con": 1.73,
+    "latencia_sin": 1.52
+  },
+  {
+    "id": "cmp-10",
+    "pregunta": "Hola, ¿qué puedes hacer por mí?",
+    "tipo": "directa",
+    "con_banco": "No encontré esto en el corpus.",
+    "sin_banco": "Hola. Como asistente especializado en Infraestructura de TI, puedo ayudarte a:\n\n* Responder preguntas basándome estrictamente en los fragmentos de documentación proporcionados, citando las fuentes correctamente.\n* Procesar y presentar resultados de herramientas de infraestructura de manera clara y sin modificaciones.\n\n¿En qué te puedo ayudar hoy?",
+    "latencia_con": 1.28,
+    "latencia_sin": 1.25
+  }
+]
