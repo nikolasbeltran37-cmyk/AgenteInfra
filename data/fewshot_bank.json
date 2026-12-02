@@ -2,57 +2,701 @@
   {
     "id": "rag-001",
     "tipo": "rag",
-    "pregunta": "Qué es la alta disponibilidad en una infraestructura de TI?",
-    "contexto": "FRAGMENTOS:\n[ejemplo.pdf, p. 1] La alta disponibilidad se logra con redundancia y failover automático.",
-    "respuesta": "**Definición**\nLa alta disponibilidad reduce el tiempo de caída mediante redundancia y failover automático [ejemplo.pdf, p. 1].\n\n**Idea clave**\nSe diseña eliminando puntos únicos de falla."
+    "pregunta": "¿Qué diferencia hay entre el mecanismo y la política del sistema operativo?",
+    "contexto": "FRAGMENTOS:\n[ostep_virtualizacion1.pdf, p. 3] ...about a system; for example, how does an operating system perform a context switch? The policy provides the answer to a which question; for example, which process should the operating system run right now? Separating the two allows one easily to change policies without having to rethink the mechanism and is thus a form of modularity, a...",
+    "respuesta": "**Mecanismo y política**\n- El mecanismo explica cómo se realiza una operación; la política decide cuál proceso debe ejecutarse. [ostep_virtualizacion1.pdf, p. 3]"
   },
   {
     "id": "rag-002",
     "tipo": "rag",
-    "pregunta": "Para qué sirve un balanceador de carga?",
-    "contexto": "FRAGMENTOS:\n[ejemplo.pdf, p. 2] Un balanceador distribuye el tráfico entre varios servidores.",
-    "respuesta": "**Función**\nDistribuye el tráfico entre servidores para evitar sobrecarga y mejorar disponibilidad [ejemplo.pdf, p. 2]."
+    "pregunta": "¿Qué indica que un proceso está en estado de ejecución?",
+    "contexto": "FRAGMENTOS:\n[ostep_virtualizacion1.pdf, p. 5] ...systems [DV66,V+65]. In a simplified view, a process can be in one of three states: • Running: In the running state, a process is running on a processor. This means it is executing instructions. • Ready: In the ready state, a process is ready to run but for some reason the OS has chosen not to run it at this given moment. © 2008–23,...",
+    "respuesta": "**Estado Running**\n- Está ejecutando instrucciones en un procesador. [ostep_virtualizacion1.pdf, p. 5]"
   },
   {
     "id": "rag-003",
     "tipo": "rag",
-    "pregunta": "Cuál fue la causa de un incidente de nube que no aparece en los documentos?",
-    "contexto": "FRAGMENTOS:\n[ejemplo.pdf, p. 3] Texto no relacionado.",
+    "pregunta": "¿Cuándo se considera listo un proceso aunque todavía no use la CPU?",
+    "contexto": "FRAGMENTOS:\n[ostep_virtualizacion1.pdf, p. 5] ...state, a process is running on a processor. This means it is executing instructions. • Ready: In the ready state, a process is ready to run but for some reason the OS has chosen not to run it at this given moment. © 2008–23, ARPACI-DUSSEAU THREE EASY PIECES",
+    "respuesta": "**Estado Ready**\n- Está listo para ejecutarse, pero el sistema operativo no lo selecciona en ese momento. [ostep_virtualizacion1.pdf, p. 5]"
+  },
+  {
+    "id": "rag-004",
+    "tipo": "rag",
+    "pregunta": "¿Qué espera un proceso mientras permanece bloqueado?",
+    "contexto": "FRAGMENTOS:\n[ostep_virtualizacion1.pdf, p. 6] ...Descheduled Scheduled I/O: initiate I/O: done Figure 4.2: Process: State Transitions • Blocked: In the blocked state, a process has performed some kind of operation that makes it not ready to run until some other event takes place. A common example: when a process initiates an I/O request to a disk, it becomes blocked and thus some other...",
+    "respuesta": "**Estado Blocked**\n- Espera a que ocurra otro evento; una operación de entrada/salida puede dejarlo bloqueado. [ostep_virtualizacion1.pdf, p. 6]"
+  },
+  {
+    "id": "rag-005",
+    "tipo": "rag",
+    "pregunta": "¿Cómo se obtiene el tiempo de turnaround de un trabajo?",
+    "contexto": "FRAGMENTOS:\n[ostep_virtualizacion2.pdf, p. 2] ...let us also simplify our life by simply having a sin- gle metric: turnaround time. The turnaround time of a job is defined as the time at which the job completes minus the time at which the job arrived in the system. More formally, the turnaround time Tturnaround is: Tturnaround = Tcompletion − Tarrival (7.1) Because we have assumed that all...",
+    "respuesta": "**Turnaround**\n- Se resta el instante de llegada al instante de finalización. [ostep_virtualizacion2.pdf, p. 2]"
+  },
+  {
+    "id": "rag-006",
+    "tipo": "rag",
+    "pregunta": "¿Qué criterio sigue Shortest Job First al ordenar trabajos?",
+    "contexto": "FRAGMENTOS:\n[ostep_virtualizacion2.pdf, p. 4] 4 SCHEDULING: INTRODUCTION TIP: THE PRINCIPLE OF SJF Shortest Job First represents a general scheduling principle that can be applied to any system where the perceived turnaround time per customer (or, in our case, a job) matters. Think of any line you have waited in: if the establishment in question cares...",
+    "respuesta": "**SJF**\n- Prioriza los trabajos más cortos cuando interesa reducir el turnaround percibido. [ostep_virtualizacion2.pdf, p. 4]"
+  },
+  {
+    "id": "rag-007",
+    "tipo": "rag",
+    "pregunta": "¿Qué permite un planificador preventivo frente a uno que deja terminar cada trabajo?",
+    "contexto": "FRAGMENTOS:\n[ostep_virtualizacion2.pdf, p. 5] ...systems would run each job to completion before considering whether to run a new job. Virtually all modern sched- ulers are preemptive, and quite willing to stop one process from run- ning in order to run another. This implies that the scheduler employs the mechanisms we learned about previously; in particular, the scheduler can perform a...",
+    "respuesta": "**Planificación preventiva**\n- Puede interrumpir un trabajo antes de que termine y considerar otro. [ostep_virtualizacion2.pdf, p. 5]"
+  },
+  {
+    "id": "rag-008",
+    "tipo": "rag",
+    "pregunta": "¿Desde qué momentos se calcula el tiempo de respuesta de un trabajo?",
+    "contexto": "FRAGMENTOS:\n[ostep_virtualizacion2.pdf, p. 6] ...probably be able to see the intuition behind the optimality of STCF. 7.6 A New Metric: Response Time Thus, if we knew job lengths, and that jobs only used the CPU, and our only metric was turnaround time, STCF would be a great policy. In fact, for a number of early batch computing systems, these types of scheduling algorithms made some sense....",
+    "respuesta": "**Tiempo de respuesta**\n- Desde que llega el trabajo hasta la primera vez que obtiene la CPU. [ostep_virtualizacion2.pdf, p. 6]"
+  },
+  {
+    "id": "rag-009",
+    "tipo": "rag",
+    "pregunta": "¿Qué cambios puede hacer un líder de Raft en su propio registro?",
+    "contexto": "FRAGMENTOS:\n[raft_consenso.pdf, p. 5] Election Safety: at most one leader can be elected in a given term. §5.2 Leader Append-Only: a leader never overwrites or deletes entries in its log; it only appends new entries. §5.3 Log Matching: if two logs contain an entry with the same index and term, then the logs are identical in all entries up through the given index. §5.3...",
+    "respuesta": "**Registro del líder**\n- Solo agrega entradas; no sobrescribe ni elimina las que ya están. [raft_consenso.pdf, p. 5]"
+  },
+  {
+    "id": "rag-010",
+    "tipo": "rag",
+    "pregunta": "Si una entrada ya se confirmó, ¿qué garantiza Raft sobre los líderes posteriores?",
+    "contexto": "FRAGMENTOS:\n[raft_consenso.pdf, p. 5] ...and term, then the logs are identical in all entries up through the given index. §5.3 Leader Completeness: if a log entry is committed in a given term, then that entry will be present in the logs of the leaders for all higher-numbered terms. §5.4 State Machine Safety: if a server has applied a log entry at a given index to its state machine,...",
+    "respuesta": "**Integridad del líder**\n- La entrada confirmada aparecerá en los registros de los líderes de términos posteriores. [raft_consenso.pdf, p. 5]"
+  },
+  {
+    "id": "rag-011",
+    "tipo": "rag",
+    "pregunta": "¿Qué evita la propiedad de seguridad de máquina de estados en una misma posición del registro?",
+    "contexto": "FRAGMENTOS:\n[raft_consenso.pdf, p. 5] ...entry will be present in the logs of the leaders for all higher-numbered terms. §5.4 State Machine Safety: if a server has applied a log entry at a given index to its state machine, no other server will ever apply a different log entry for the same index. §5.4.3 Figure 3: Raft guarantees that each of these properties is true at all times. The...",
+    "respuesta": "**Seguridad de máquina de estados**\n- Evita que dos servidores apliquen entradas diferentes para el mismo índice. [raft_consenso.pdf, p. 5]"
+  },
+  {
+    "id": "rag-012",
+    "tipo": "rag",
+    "pregunta": "¿Cómo evita Raft interrumpir el servicio al cambiar los miembros del clúster?",
+    "contexto": "FRAGMENTOS:\n[raft_consenso.pdf, p. 1] ...changes: Raft’s mechanism for changing the set of servers in the cluster uses a new joint consensus approach where the majorities of two different configurations overlap during transi- tions. This allows the cluster to continue operating normally during configuration changes. We believe that Raft is superior to Paxos and other con- sensus...",
+    "respuesta": "**Cambio de miembros**\n- Usa consenso conjunto, con mayorías de las configuraciones anterior y nueva que se superponen durante la transición. [raft_consenso.pdf, p. 1]"
+  },
+  {
+    "id": "rag-013",
+    "tipo": "rag",
+    "pregunta": "¿Qué efecto pueden tener los relojes defectuosos o los retrasos extremos sobre la consistencia de Raft?",
+    "contexto": "FRAGMENTOS:\n[raft_consenso.pdf, p. 2] ...stopping; they may later recover from state on stable storage and rejoin the cluster. • They do not depend on timing to ensure the consis- tency of the logs: faulty clocks and extreme message delays can, at worst, cause availability problems. • In the common case, a command can complete as soon as a majority of the cluster has responded to a...",
+    "respuesta": "**Temporización y consistencia**\n- Pueden afectar la disponibilidad, pero Raft no depende del tiempo para mantener la consistencia de los registros. [raft_consenso.pdf, p. 2]"
+  },
+  {
+    "id": "rag-014",
+    "tipo": "rag",
+    "pregunta": "En PaaS, ¿qué despliega el consumidor en la infraestructura del proveedor?",
+    "contexto": "FRAGMENTOS:\n[nist_800_145_cloud.pdf, p. 6] ...the possible exception of limited user- specific application configuration settings. Platform as a Service (PaaS). The capability provided to the consumer is to deploy onto the cloud infrastructure consumer-created or acquired applications created using programming 1 Typically this is done on a pay-per-use or charge-per-use basis. 2 A cloud...",
+    "respuesta": "**PaaS**\n- Despliega aplicaciones propias o adquiridas creadas con lenguajes y herramientas compatibles con el proveedor. [nist_800_145_cloud.pdf, p. 6]"
+  },
+  {
+    "id": "rag-015",
+    "tipo": "rag",
+    "pregunta": "¿Qué recursos puede aprovisionar un cliente con IaaS?",
+    "contexto": "FRAGMENTOS:\n[nist_800_145_cloud.pdf, p. 7] ...and possibly configuration settings for the application-hosting environment. Infrastructure as a Service (IaaS). The capability provided to the consumer is to provision processing, storage, networks, and other fundamental computing resources where the consumer is able to deploy and run arbitrary software, which can include operating...",
+    "respuesta": "**IaaS**\n- Puede aprovisionar procesamiento, almacenamiento, redes y otros recursos básicos para ejecutar software. [nist_800_145_cloud.pdf, p. 7]"
+  },
+  {
+    "id": "rag-016",
+    "tipo": "rag",
+    "pregunta": "¿Para quién se reserva una nube privada?",
+    "contexto": "FRAGMENTOS:\n[nist_800_145_cloud.pdf, p. 7] ...control of select networking components (e.g., host firewalls). Deployment Models: Private cloud. The cloud infrastructure is provisioned for exclusive use by a single organization comprising multiple consumers (e.g., business units). It may be owned, managed, and operated by the organization, a third party, or some combination of them, and...",
+    "respuesta": "**Nube privada**\n- Para el uso exclusivo de una sola organización, que puede incluir varias unidades internas. [nist_800_145_cloud.pdf, p. 7]"
+  },
+  {
+    "id": "rag-017",
+    "tipo": "rag",
+    "pregunta": "¿Qué comparten las organizaciones que usan una nube comunitaria?",
+    "contexto": "FRAGMENTOS:\n[nist_800_145_cloud.pdf, p. 7] ...a third party, or some combination of them, and it may exist on or off premises. Community cloud. The cloud infrastructure is provisioned for exclusive use by a specific community of consumers from organizations that have shared concerns (e.g., mission, security requirements, policy, and compliance considerations). It may be owned,...",
+    "respuesta": "**Nube comunitaria**\n- Comparten preocupaciones como misión, requisitos de seguridad, políticas o cumplimiento. [nist_800_145_cloud.pdf, p. 7]"
+  },
+  {
+    "id": "rag-018",
+    "tipo": "rag",
+    "pregunta": "¿Quién puede usar una nube pública según NIST?",
+    "contexto": "FRAGMENTOS:\n[nist_800_145_cloud.pdf, p. 7] ...a third party, or some combination of them, and it may exist on or off premises. Public cloud. The cloud infrastructure is provisioned for open use by the general public. It may be owned, managed, and operated by a business, academic, or government organization, or some combination of them. It exists on the premises of the cloud provider....",
+    "respuesta": "**Nube pública**\n- Está aprovisionada para uso abierto por el público general. [nist_800_145_cloud.pdf, p. 7]"
+  },
+  {
+    "id": "rag-019",
+    "tipo": "rag",
+    "pregunta": "¿Qué tipo de trabajo administrativo busca quitar de encima a quien programa el modelo serverless?",
+    "contexto": "FRAGMENTOS:\n[berkeley_serverless.pdf, p. 1] ...Abstract Serverless cloud computing handles virtually all the system administration operations needed to make it easier for programmers to use the cloud. It provides an interface that greatly simplifies cloud programming, and represents an evolution that parallels the transition from assembly language to high-level...",
+    "respuesta": "**Administración en serverless**\n- El proveedor se ocupa de prácticamente todas las operaciones de administración del sistema. [berkeley_serverless.pdf, p. 1]"
+  },
+  {
+    "id": "rag-020",
+    "tipo": "rag",
+    "pregunta": "¿Qué ofreció AWS Lambda que ayudó a popularizar serverless?",
+    "contexto": "FRAGMENTOS:\n[berkeley_serverless.pdf, p. 4] ...of these needs led to a new option from Amazon in 2015 called the AWS Lambda service. Lambda offered cloud functions, and drew widespread attention to serverless comput- ing. Although serverless computing is arguably an oxymoron—you are still using servers to com- pute—the name presumably stuck because it suggests that the cloud user simply...",
+    "respuesta": "**Funciones en la nube**\n- Ofreció funciones de nube, llamadas cloud functions. [berkeley_serverless.pdf, p. 4]"
+  },
+  {
+    "id": "rag-021",
+    "tipo": "rag",
+    "pregunta": "¿Por qué el artículo dice que el nombre “serverless” puede parecer contradictorio?",
+    "contexto": "FRAGMENTOS:\n[berkeley_serverless.pdf, p. 4] ...drew widespread attention to serverless comput- ing. Although serverless computing is arguably an oxymoron—you are still using servers to com- pute—the name presumably stuck because it suggests that the cloud user simply writes the code and leaves all the server provisioning and administration tasks to the cloud provider. While cloud...",
+    "respuesta": "**El nombre serverless**\n- Porque el cómputo sigue ocurriendo en servidores, aunque el usuario no los administre directamente. [berkeley_serverless.pdf, p. 4]"
+  },
+  {
+    "id": "rag-022",
+    "tipo": "rag",
+    "pregunta": "¿Qué ventaja ofrece que una imagen de contenedor sea portable entre entornos?",
+    "contexto": "FRAGMENTOS:\n[nist_800_190_contenedores.pdf, p. 16] ...packages containing the files required to run containers—are typically designed to be portable across machines and environments, so that an image created in a development lab can be easily moved to a test lab for evaluation, then copied into a production environment to run without needing to make any modifications. The downside of this is that...",
+    "respuesta": "**Portabilidad de imágenes**\n- Puede pasar de desarrollo a pruebas y producción sin tener que modificarla para cada entorno. [nist_800_190_contenedores.pdf, p. 16]"
+  },
+  {
+    "id": "rag-023",
+    "tipo": "rag",
+    "pregunta": "¿Qué coordina el runtime de contenedores en el sistema operativo?",
+    "contexto": "FRAGMENTOS:\n[nist_800_190_contenedores.pdf, p. 18] ...maintain the environment for each container, also known as the container runtime. The container runtime coordinates multiple OS components that isolate resources and resource usage so that each container sees its own dedicated view of the OS and is isolated from other containers running concurrently. Effectively, the containers and the host OS...",
+    "respuesta": "**Runtime de contenedores**\n- Coordina componentes del sistema operativo que aíslan recursos y su consumo para cada contenedor. [nist_800_190_contenedores.pdf, p. 18]"
+  },
+  {
+    "id": "rag-024",
+    "tipo": "rag",
+    "pregunta": "¿Por qué compartir el kernel puede hacer menos clara la frontera de seguridad de los contenedores que la de una VM?",
+    "contexto": "FRAGMENTOS:\n[nist_800_190_contenedores.pdf, p. 19] ...they do not offer as clear and concrete of a security boundary as a VM. Because containers share the same kernel and can be run with varying capabilities and privileges on a host, the degree of segmentation between them is far less than that provided to VMs by a hypervisor. Thus, carelessly configured environments can result in...",
+    "respuesta": "**Kernel compartido**\n- Porque los contenedores comparten kernel y su segmentación es menor que la que aporta un hipervisor a las máquinas virtuales. [nist_800_190_contenedores.pdf, p. 19]"
+  },
+  {
+    "id": "rag-025",
+    "tipo": "rag",
+    "pregunta": "¿Cómo decide un orquestador en qué host ejecutar los contenedores?",
+    "contexto": "FRAGMENTOS:\n[nist_800_190_contenedores.pdf, p. 22] ...what resources, such as memory, processing, and disk need to be allocated to each. The orchestrator knows the state of each host within the cluster, including what resources are available for each host, and determines which containers will run on which hosts. The orchestrator then pulls the required images from the registry and runs them as...",
+    "respuesta": "**Orquestación**\n- Conoce el estado y los recursos disponibles en cada host y asigna los contenedores según esos recursos. [nist_800_190_contenedores.pdf, p. 22]"
+  },
+  {
+    "id": "rag-026",
+    "tipo": "rag",
+    "pregunta": "¿Qué puede quedar expuesto al transferir imágenes de contenedor por canales inseguros?",
+    "contexto": "FRAGMENTOS:\n[nist_800_190_contenedores.pdf, p. 26] ...with vulnerabilities. 3.2 Registry Risks 3.2.1 Insecure connections to registries Images often contain sensitive components like an organization’s proprietary software and embedded secrets. If connections to registries are performed over insecure channels, the contents of images are subject to the same confidentiality risks as any other...",
+    "respuesta": "**Registros de imágenes**\n- El contenido confidencial de las imágenes y credenciales de desarrolladores o administradores. [nist_800_190_contenedores.pdf, p. 26]"
+  },
+  {
+    "id": "rag-027",
+    "tipo": "rag",
+    "pregunta": "¿Qué protección recomienda NIST para los datos que entran y salen de un registro de imágenes?",
+    "contexto": "FRAGMENTOS:\n[nist_800_190_contenedores.pdf, p. 33] ...channels. The specific steps vary between tools, but the key goal is to ensure that all data pushed to and pulled from a registry occurs between trusted endpoints and is encrypted in transit. 4.2.2 Stale images in registries The risk of using stale images can be mitigated through two primary methods. First, organizations can prune registries...",
+    "respuesta": "**Conexiones a registros**\n- Que la transferencia ocurra entre extremos confiables y vaya cifrada en tránsito. [nist_800_190_contenedores.pdf, p. 33]"
+  },
+  {
+    "id": "rag-028",
+    "tipo": "rag",
+    "pregunta": "¿Qué expresa el MTD en la planificación de contingencia?",
+    "contexto": "FRAGMENTOS:\n[nist_800_34_contingencia.pdf, p. 31] ...were disrupted or otherwise unavailable. Downtime can be identified in several ways.18  Maximum Tolerable Downtime (MTD). The MTD represents the total amount of time the system owner/authorizing official is willing to accept for a mission/business process outage or disruption and includes all impact considerations. Determining MTD is important...",
+    "respuesta": "**MTD**\n- El tiempo total que la organización acepta que se interrumpa un proceso antes de que el impacto sea inaceptable. [nist_800_34_contingencia.pdf, p. 31]"
+  },
+  {
+    "id": "rag-029",
+    "tipo": "rag",
+    "pregunta": "¿En qué debería basarse la frecuencia de las copias de seguridad?",
+    "contexto": "FRAGMENTOS:\n[nist_800_34_contingencia.pdf, p. 35] ...systems and disc replication Strategy: Hot site 3.4.2 Backup Methods and Offsite Storage System data should be backed up regularly. Policies should specify the minimum frequency and scope of backups (e.g., daily or weekly, incremental or full) based on data criticality and the frequency that new information is introduced. Data backup policies...",
+    "respuesta": "**Frecuencia de respaldos**\n- En la criticidad de los datos y en la frecuencia con que se genera información nueva. [nist_800_34_contingencia.pdf, p. 35]"
+  },
+  {
+    "id": "rag-030",
+    "tipo": "rag",
+    "pregunta": "¿Cuándo deben revisarse y probarse los planes de contingencia del sistema?",
+    "contexto": "FRAGMENTOS:\n[nist_800_34_contingencia.pdf, p. 85] ...directly interconnect with any other systems. APPENDIX I TEST AND MAINTENANCE SCHEDULE All ISCPs should be reviewed and tested at the organization defined frequency (e.g. yearly) or whenever there is a significant change to the system. Provide information and a schedule for the testing of the system. For low-impact systems, a yearly tabletop...",
+    "respuesta": "**Pruebas del plan**\n- Con la frecuencia definida por la organización, por ejemplo cada año, y cuando haya un cambio importante del sistema. [nist_800_34_contingencia.pdf, p. 85]"
+  },
+  {
+    "id": "rag-031",
+    "tipo": "rag",
+    "pregunta": "¿Qué debe tener un sitio alternativo caliente para recuperar un sistema?",
+    "contexto": "FRAGMENTOS:\n[nist_800_34_contingencia.pdf, p. 36] ...some or all of the system hardware, software, telecommunications, and power sources.  Hot Sites are facilities appropriately sized to support system requirements and configured with the necessary system hardware, supporting infrastructure, and support personnel. As discussed above, these three alternate site types are the most common. There...",
+    "respuesta": "**Sitio caliente**\n- Tamaño adecuado, hardware del sistema, infraestructura de apoyo y personal de soporte. [nist_800_34_contingencia.pdf, p. 36]"
+  },
+  {
+    "id": "rag-032",
+    "tipo": "rag",
+    "pregunta": "¿Qué evalúa el control de acceso consciente del riesgo antes de conceder una solicitud?",
+    "contexto": "FRAGMENTOS:\n[zta_survey.pdf, p. 2] ...ticate is also recommended. In terms of access control, ZTA strategies should include a risk-aware access control scheme which determines the risk associated with the granting of an access request. Further to these two primary principles, ZTA realisation necessitates the adoption of lightweight encryp- tion schemes to account for...",
+    "respuesta": "**Acceso basado en riesgo**\n- Determina el riesgo asociado con conceder la solicitud de acceso. [zta_survey.pdf, p. 2]"
+  },
+  {
+    "id": "rag-033",
+    "tipo": "rag",
+    "pregunta": "¿Cuáles son los tres componentes lógicos centrales de Zero Trust descritos por NIST?",
+    "contexto": "FRAGMENTOS:\n[zta_survey.pdf, p. 4] ...which are operated either onsite or offsite via a cloud. Of these components, NIST describes three as core: policy enforcement point (PEP), policy administrator (PA), and policy engine (PE), as shown below in Figure 3. FIGURE 3. Core logical components of ZT [3]. The functionalities of these three core components are as follows: •...",
+    "respuesta": "**Componentes de Zero Trust**\n- El punto de aplicación de políticas (PEP), el administrador de políticas (PA) y el motor de políticas (PE). [zta_survey.pdf, p. 4]"
+  },
+  {
+    "id": "rag-034",
+    "tipo": "rag",
+    "pregunta": "¿Qué decide el motor de políticas en una arquitectura Zero Trust?",
+    "contexto": "FRAGMENTOS:\n[zta_survey.pdf, p. 4] ...of ZT [3]. The functionalities of these three core components are as follows: • Policy engine (PE) - makes the access decision in accor- dance with enterprise policies by feeding the exter- nal inputs to a trust algorithm which functions as the ‘‘brain’’ of the entire system. • Policy administrator (PA) - works closely with the PE and...",
+    "respuesta": "**Motor de políticas**\n- Decide el acceso según las políticas de la organización y las señales que evalúa. [zta_survey.pdf, p. 4]"
+  },
+  {
+    "id": "rag-035",
+    "tipo": "rag",
+    "pregunta": "¿Qué presume Zero Trust sobre los usuarios y dispositivos por su ubicación o nivel?",
+    "contexto": "FRAGMENTOS:\n[zta_survey.pdf, p. 1] ...privilege, granular access control and dynamic and strict policy enforcement wherein no user or device is implicitly trusted–irrespective of stature or location. In this paper, we undertake a horizon scan to identify the current state-of-the-art as relevant for effective implementation of ZTA in a critical infrastructure context. Although...",
+    "respuesta": "**Confianza cero**\n- No confía implícitamente en ningún usuario ni dispositivo, sin importar su ubicación o posición. [zta_survey.pdf, p. 1]"
+  },
+  {
+    "id": "rag-036",
+    "tipo": "rag",
+    "pregunta": "¿Qué aspectos organizacionales abarca la función GOVERN además de definir políticas?",
+    "contexto": "FRAGMENTOS:\n[nist_csf_2.pdf, p. 8] ...cybersecurity into an organization’s broader enterprise risk management (ERM) strategy. GOVERN addresses an understanding of organizational context; the establishment of cybersecurity strategy and cybersecurity supply chain risk management; roles, responsibilities, and authorities; policy; and the oversight of cybersecurity strategy. • IDENTIFY...",
+    "respuesta": "**Función GOVERN**\n- Incluye el contexto organizacional, estrategia y riesgo de la cadena de suministro, responsabilidades y supervisión. [nist_csf_2.pdf, p. 8]"
+  },
+  {
+    "id": "rag-037",
+    "tipo": "rag",
+    "pregunta": "¿Qué busca comprender la función IDENTIFY sobre una organización?",
+    "contexto": "FRAGMENTOS:\n[nist_csf_2.pdf, p. 8] ...and authorities; policy; and the oversight of cybersecurity strategy. • IDENTIFY (ID) — The organization’s current cybersecurity risks are understood. Understanding the organization’s assets (e.g., data, hardware, software, systems, facilities, services, people), suppliers, and related cybersecurity risks enables an organization...",
+    "respuesta": "**Función IDENTIFY**\n- Sus riesgos actuales de ciberseguridad y los activos que los originan. [nist_csf_2.pdf, p. 8]"
+  },
+  {
+    "id": "rag-038",
+    "tipo": "rag",
+    "pregunta": "¿Qué objetivo general cumple PROTECT dentro del CSF?",
+    "contexto": "FRAGMENTOS:\n[nist_csf_2.pdf, p. 9] ...that support cybersecurity risk management to inform efforts under all six Functions. • PROTECT (PR) — Safeguards to manage the organization’s cybersecurity risks are used. Once assets and risks are identified and prioritized, PROTECT supports the ability to secure those assets to prevent or lower the likelihood and impact of adverse...",
+    "respuesta": "**Función PROTECT**\n- Establece salvaguardas para gestionar los riesgos de ciberseguridad. [nist_csf_2.pdf, p. 9]"
+  },
+  {
+    "id": "rag-039",
+    "tipo": "rag",
+    "pregunta": "¿Qué busca identificar la función DETECT?",
+    "contexto": "FRAGMENTOS:\n[nist_csf_2.pdf, p. 9] ...of physical and virtual platforms); and the resilience of technology infrastructure. • DETECT (DE) — Possible cybersecurity attacks and compromises are found and analyzed. DETECT enables the timely discovery and analysis of anomalies, indicators of compromise, and other potentially adverse events that may indicate that cybersecurity attacks and...",
+    "respuesta": "**Función DETECT**\n- Posibles eventos o anomalías de ciberseguridad. [nist_csf_2.pdf, p. 9]"
+  },
+  {
+    "id": "rag-040",
+    "tipo": "rag",
+    "pregunta": "¿Para qué se publica un Community Profile del CSF?",
+    "contexto": "FRAGMENTOS:\n[nist_csf_2.pdf, p. 11] ...such as new requirements, new technology adoption, and threat intelligence trends. A Community Profile is a baseline of CSF outcomes that is created and published to address shared interests and goals among a number of organizations. A Community Profile is typically developed for a particular sector, subsector, technology, threat type, or...",
+    "respuesta": "**Community Profile**\n- Para ofrecer una base de resultados del CSF que atienda intereses y objetivos compartidos por varias organizaciones. [nist_csf_2.pdf, p. 11]"
+  },
+  {
+    "id": "rag-041",
+    "tipo": "rag",
+    "pregunta": "¿Qué tres áreas principales cubren las guías de identidad digital de NIST?",
+    "contexto": "FRAGMENTOS:\n[nist_800_63_identidad.pdf, p. 5] NIST SP 800-63-4 July 2025 Digital Identity Guidelines Abstract These guidelines cover the identity proofing, authentication, and federation of users (e.g., employees, contractors, or private individuals) who interact with government information systems over networks. They define technical requirements in each of the areas of identity...",
+    "respuesta": "**Alcance de SP 800-63**\n- Comprobación de identidad, autenticación y federación de usuarios. [nist_800_63_identidad.pdf, p. 5]"
+  },
+  {
+    "id": "rag-042",
+    "tipo": "rag",
+    "pregunta": "¿A qué proceso se refiere el nivel FAL?",
+    "contexto": "FRAGMENTOS:\n[nist_800_63_identidad.pdf, p. 13] ...functions. • Authentication Assurance Level (AAL) refers to authentication functions. • Federation Assurance Level (FAL) refers to federation functions when the relying party (RP) is connected to a credential service provider (CSP) or an identity provider (IdP) through a federated protocol. SP 800-63 is organized as the following suite of...",
+    "respuesta": "**Nivel FAL**\n- A la solidez de la federación entre una parte que confía y un proveedor de credenciales o de identidad. [nist_800_63_identidad.pdf, p. 13]"
+  },
+  {
+    "id": "rag-043",
+    "tipo": "rag",
+    "pregunta": "¿Por qué usar un PIN y una contraseña no cuenta como autenticación multifactor?",
+    "contexto": "FRAGMENTOS:\n[nist_800_63_identidad.pdf, p. 21] ...of the same factor still constitute single-factor authentication. For example, a user-generated PIN and a password do not constitute two factors as they are both “something you know.” Multi-factor authentication (MFA) refers to the use of more than one distinct factor. 11",
+    "respuesta": "**Factores de autenticación**\n- Porque ambos pertenecen al factor “algo que sabes”; MFA exige factores distintos. [nist_800_63_identidad.pdf, p. 21]"
+  },
+  {
+    "id": "rag-044",
+    "tipo": "rag",
+    "pregunta": "¿Qué tipo de abuso de inscripción busca prevenir la edición reciente de las guías?",
+    "contexto": "FRAGMENTOS:\n[nist_800_63_identidad.pdf, p. 15] ...providing new options for phishing-resistant authentication, introducing requirements to prevent automated attacks against enrollment processes, and preparing for new technologies (e.g., mobile driver’s licenses and verifiable credentials) that can leverage strong identity proofing and authentication. 1.3.2. Privacy When designing, implementing,...",
+    "respuesta": "**Protección del enrolamiento**\n- Ataques automatizados contra los procesos de inscripción. [nist_800_63_identidad.pdf, p. 15]"
+  },
+  {
+    "id": "rag-045",
+    "tipo": "rag",
+    "pregunta": "¿Qué requisito de autenticación podría imponer una organización en AAL2?",
+    "contexto": "FRAGMENTOS:\n[nist_800_63_identidad.pdf, p. 54] ...assurance level due to a high prevalence of fraudulent attempts. • An organization could restrict users to only phishing-resistant authentication at AAL2. 44",
+    "respuesta": "**Autenticación resistente al phishing**\n- Podría restringir el acceso únicamente a métodos resistentes al phishing. [nist_800_63_identidad.pdf, p. 54]"
+  },
+  {
+    "id": "rag-046",
+    "tipo": "rag",
+    "pregunta": "¿Cuál fue el precio mensual de la licencia de Windows Server en México este año?",
+    "contexto": "FRAGMENTOS:\n[raft_consenso.pdf, p. 5] Election Safety: at most one leader can be elected in a given term. §5.2 Leader Append-Only: a leader never overwrites or deletes entries in its log; it only appends new entries. §5.3 Log Matching: if two logs contain an entry with the same index and term, then the logs are identical in all entries up through the given index. §5.3...",
     "respuesta": "No encontré esto en el corpus."
+  },
+  {
+    "id": "rag-047",
+    "tipo": "rag",
+    "pregunta": "¿Qué temperatura se pronostica mañana en Guadalajara?",
+    "contexto": "FRAGMENTOS:\n[nist_800_145_cloud.pdf, p. 6] ...the possible exception of limited user- specific application configuration settings. Platform as a Service (PaaS). The capability provided to the consumer is to deploy onto the cloud infrastructure consumer-created or acquired applications created using programming 1 Typically this is done on a pay-per-use or charge-per-use basis. 2 A cloud...",
+    "respuesta": "No encontré esto en el corpus."
+  },
+  {
+    "id": "rag-048",
+    "tipo": "rag",
+    "pregunta": "¿Cuál es el teléfono actual de soporte técnico de Azure en Chile?",
+    "contexto": "FRAGMENTOS:\n[berkeley_serverless.pdf, p. 1] ...Abstract Serverless cloud computing handles virtually all the system administration operations needed to make it easier for programmers to use the cloud. It provides an interface that greatly simplifies cloud programming, and represents an evolution that parallels the transition from assembly language to high-level...",
+    "respuesta": "No encontré esto en el corpus."
+  },
+  {
+    "id": "rag-049",
+    "tipo": "rag",
+    "pregunta": "¿Quién ganó el campeonato mundial de fútbol de 2026?",
+    "contexto": "FRAGMENTOS:\n[nist_csf_2.pdf, p. 11] ...such as new requirements, new technology adoption, and threat intelligence trends. A Community Profile is a baseline of CSF outcomes that is created and published to address shared interests and goals among a number of organizations. A Community Profile is typically developed for a particular sector, subsector, technology, threat type, or...",
+    "respuesta": "No encontré esto en el corpus."
+  },
+  {
+    "id": "rag-050",
+    "tipo": "rag",
+    "pregunta": "¿Qué medicamento debo tomar para una alergia y en qué dosis?",
+    "contexto": "FRAGMENTOS:\n[ostep_virtualizacion1.pdf, p. 5] ...systems [DV66,V+65]. In a simplified view, a process can be in one of three states: • Running: In the running state, a process is running on a processor. This means it is executing instructions. • Ready: In the ready state, a process is ready to run but for some reason the OS has chosen not to run it at this given moment. © 2008–23,...",
+    "respuesta": "No encontré esto en el corpus."
+  },
+  {
+    "id": "her-001",
+    "tipo": "herramienta",
+    "pregunta": "¿Cuánto downtime permite un objetivo de disponibilidad de 99.95%?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 99.95% de disponibilidad, la caída máxima es: dia: 43.2 s, semana: 5.0 min, mes: 21.6 min, anio: 4.38 h.",
+    "respuesta": "**Resultado SLA**\n- Con 99.95% de disponibilidad, la caída máxima es: dia: 43.2 s, semana: 5.0 min, mes: 21.6 min, anio: 4.38 h. [Herramienta SLA]"
+  },
+  {
+    "id": "her-002",
+    "tipo": "herramienta",
+    "pregunta": "Calcula los periodos de caída permitidos para un SLA de 99.99%.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 99.99% de disponibilidad, la caída máxima es: dia: 8.6 s, semana: 60.5 s, mes: 4.3 min, anio: 52.6 min.",
+    "respuesta": "**Resultado SLA**\n- Con 99.99% de disponibilidad, la caída máxima es: dia: 8.6 s, semana: 60.5 s, mes: 4.3 min, anio: 52.6 min. [Herramienta SLA]"
+  },
+  {
+    "id": "her-003",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la caída máxima con disponibilidad comprometida de 99.5%.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 99.5% de disponibilidad, la caída máxima es: dia: 7.2 min, semana: 50.4 min, mes: 3.60 h, anio: 43.80 h.",
+    "respuesta": "**Resultado SLA**\n- Con 99.5% de disponibilidad, la caída máxima es: dia: 7.2 min, semana: 50.4 min, mes: 3.60 h, anio: 43.80 h. [Herramienta SLA]"
   },
   {
     "id": "her-004",
     "tipo": "herramienta",
-    "pregunta": "Cuánto downtime permite un 99.9% de disponibilidad?",
-    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 99.9% de disponibilidad, la caída máxima es: dia: 1.4 min, semana: 10.1 min, mes: 43.2 min, anio: 8.76 h.",
-    "respuesta": "**Resultado (herramienta SLA)**\n- Día: 1.4 min\n- Semana: 10.1 min\n- Mes: 43.2 min\n- Año: 8.76 h\n\nUn 99.9% (tres nueves) permite menos de 9 horas de caída al año."
+    "pregunta": "¿Cuánto tiempo puede estar caído un servicio con 99.999% de uptime?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 99.999% de disponibilidad, la caída máxima es: dia: 864 ms, semana: 6.0 s, mes: 25.9 s, anio: 5.3 min.",
+    "respuesta": "**Resultado SLA**\n- Con 99.999% de disponibilidad, la caída máxima es: dia: 864 ms, semana: 6.0 s, mes: 25.9 s, anio: 5.3 min. [Herramienta SLA]"
   },
   {
     "id": "her-005",
     "tipo": "herramienta",
-    "pregunta": "Dos servidores en paralelo de 99% cada uno, qué disponibilidad dan?",
-    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en paralelo de [99, 99]: 99.99%.",
-    "respuesta": "**Resultado (herramienta SLA)**\nDisponibilidad en paralelo: 99.99%.\n\nLa redundancia reduce la probabilidad de que ambos fallen a la vez."
+    "pregunta": "Calcula el margen de caída con una disponibilidad de 98.5%.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 98.5% de disponibilidad, la caída máxima es: dia: 21.6 min, semana: 2.52 h, mes: 10.80 h, anio: 131.40 h.",
+    "respuesta": "**Resultado SLA**\n- Con 98.5% de disponibilidad, la caída máxima es: dia: 21.6 min, semana: 2.52 h, mes: 10.80 h, anio: 131.40 h. [Herramienta SLA]"
   },
   {
     "id": "her-006",
     "tipo": "herramienta",
-    "pregunta": "Calcula la disponibilidad con 150% de uptime",
-    "contexto": "ERROR DE HERRAMIENTA: disponibilidad debe estar entre 0 y 100 (recibido: 150.0). Pide al usuario los datos correctos.",
-    "respuesta": "El valor no es válido: la disponibilidad debe estar entre 0 y 100. ¿Puedes indicarme un porcentaje correcto?"
+    "pregunta": "¿Qué downtime corresponde a un objetivo de 99.8%?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 99.8% de disponibilidad, la caída máxima es: dia: 2.9 min, semana: 20.2 min, mes: 86.4 min, anio: 17.52 h.",
+    "respuesta": "**Resultado SLA**\n- Con 99.8% de disponibilidad, la caída máxima es: dia: 2.9 min, semana: 20.2 min, mes: 86.4 min, anio: 17.52 h. [Herramienta SLA]"
+  },
+  {
+    "id": "her-007",
+    "tipo": "herramienta",
+    "pregunta": "Calcula el tiempo máximo de interrupción para 97.5% de disponibilidad.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 97.5% de disponibilidad, la caída máxima es: dia: 36.0 min, semana: 4.20 h, mes: 18.00 h, anio: 219.00 h.",
+    "respuesta": "**Resultado SLA**\n- Con 97.5% de disponibilidad, la caída máxima es: dia: 36.0 min, semana: 4.20 h, mes: 18.00 h, anio: 219.00 h. [Herramienta SLA]"
+  },
+  {
+    "id": "her-008",
+    "tipo": "herramienta",
+    "pregunta": "¿Cuál es la caída permitida si el SLA fija 99.9999%?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Con 99.9999% de disponibilidad, la caída máxima es: dia: 86 ms, semana: 605 ms, mes: 2.6 s, anio: 31.5 s.",
+    "respuesta": "**Resultado SLA**\n- Con 99.9999% de disponibilidad, la caída máxima es: dia: 86 ms, semana: 605 ms, mes: 2.6 s, anio: 31.5 s. [Herramienta SLA]"
+  },
+  {
+    "id": "her-009",
+    "tipo": "herramienta",
+    "pregunta": "Calcula qué disponibilidad mensual resulta de 12 minutos de caída.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 12 min de caída en un mes equivalen a 99.972222% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 12 min de caída en un mes equivalen a 99.972222% de disponibilidad. [Herramienta SLA]"
+  },
+  {
+    "id": "her-010",
+    "tipo": "herramienta",
+    "pregunta": "Si se pierden 30 minutos en un día, calcula la disponibilidad diaria.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 30 min de caída en un dia equivalen a 97.916667% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 30 min de caída en un dia equivalen a 97.916667% de disponibilidad. [Herramienta SLA]"
+  },
+  {
+    "id": "her-011",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la disponibilidad semanal después de 45 minutos fuera de servicio.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 45 min de caída en un semana equivalen a 99.553571% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 45 min de caída en un semana equivalen a 99.553571% de disponibilidad. [Herramienta SLA]"
+  },
+  {
+    "id": "her-012",
+    "tipo": "herramienta",
+    "pregunta": "¿Qué disponibilidad mensual equivalen a 120 minutos de interrupción?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 120 min de caída en un mes equivalen a 99.722222% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 120 min de caída en un mes equivalen a 99.722222% de disponibilidad. [Herramienta SLA]"
+  },
+  {
+    "id": "her-013",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la disponibilidad anual si hubo cinco minutos de caída en el año.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 5 min de caída en un anio equivalen a 99.999049% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 5 min de caída en un anio equivalen a 99.999049% de disponibilidad. [Herramienta SLA]"
+  },
+  {
+    "id": "her-014",
+    "tipo": "herramienta",
+    "pregunta": "¿Qué disponibilidad diaria queda tras medio minuto de downtime?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 0.5 min de caída en un dia equivalen a 99.965278% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 0.5 min de caída en un dia equivalen a 99.965278% de disponibilidad. [Herramienta SLA]"
+  },
+  {
+    "id": "her-015",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la disponibilidad de componentes conectados en serie: 99.8% y 99.9%.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en serie de [99.8, 99.9]: 99.7002%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en serie de [99.8, 99.9]: 99.7002%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-016",
+    "tipo": "herramienta",
+    "pregunta": "¿Qué disponibilidad conjunta tienen tres componentes en serie de 99.99%, 99.95% y 99.9%?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en serie de [99.99, 99.95, 99.9]: 99.840065%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en serie de [99.99, 99.95, 99.9]: 99.840065%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-017",
+    "tipo": "herramienta",
+    "pregunta": "Calcula el resultado en serie para 98%, 99% y 99.9%.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en serie de [98, 99, 99.9]: 96.92298%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en serie de [98, 99, 99.9]: 96.92298%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-018",
+    "tipo": "herramienta",
+    "pregunta": "¿Cuál es la disponibilidad total en serie de cuatro componentes al 99.5% cada uno?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en serie de [99.5, 99.5, 99.5, 99.5]: 98.01495%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en serie de [99.5, 99.5, 99.5, 99.5]: 98.01495%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-019",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la disponibilidad en serie de 99.999% y 99.9%.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en serie de [99.999, 99.9]: 99.899001%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en serie de [99.999, 99.9]: 99.899001%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-020",
+    "tipo": "herramienta",
+    "pregunta": "¿Qué disponibilidad se obtiene en serie con valores de 95% y 99%?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en serie de [95, 99]: 94.05%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en serie de [95, 99]: 94.05%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-021",
+    "tipo": "herramienta",
+    "pregunta": "Calcula el resultado de dos componentes redundantes de 98% cada uno en paralelo.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en paralelo de [98, 98]: 99.96%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en paralelo de [98, 98]: 99.96%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-022",
+    "tipo": "herramienta",
+    "pregunta": "¿Qué disponibilidad da una configuración paralela con 99.5% en cada rama?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en paralelo de [99.5, 99.5]: 99.9975%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en paralelo de [99.5, 99.5]: 99.9975%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-023",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la disponibilidad con redundancia paralela para dos unidades al 99.9%.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en paralelo de [99.9, 99.9]: 99.9999%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en paralelo de [99.9, 99.9]: 99.9999%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-024",
+    "tipo": "herramienta",
+    "pregunta": "¿Cuánto da un arreglo paralelo con disponibilidades de 90%, 95% y 99%?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en paralelo de [90, 95, 99]: 99.995%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en paralelo de [90, 95, 99]: 99.995%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-025",
+    "tipo": "herramienta",
+    "pregunta": "Calcula el resultado para servidores paralelos de 99.99% y 99.9%.",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en paralelo de [99.99, 99.9]: 99.99999%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en paralelo de [99.99, 99.9]: 99.99999%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-026",
+    "tipo": "herramienta",
+    "pregunta": "¿Qué disponibilidad ofrece una redundancia en paralelo de tres unidades al 80%?",
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): Disponibilidad en paralelo de [80, 80, 80]: 99.2%.",
+    "respuesta": "**Resultado SLA**\n- Disponibilidad en paralelo de [80, 80, 80]: 99.2%. [Herramienta SLA]"
+  },
+  {
+    "id": "her-027",
+    "tipo": "herramienta",
+    "pregunta": "Calcula el downtime con una disponibilidad imposible de 150%.",
+    "contexto": "ERROR DE HERRAMIENTA: disponibilidad debe estar entre 0 y 100 (recibido: 150). Pide al usuario los datos correctos.",
+    "respuesta": "**Validación**\n- disponibilidad debe estar entre 0 y 100 (recibido: 150). Proporciona datos válidos para repetir el cálculo. [Herramienta SLA]"
+  },
+  {
+    "id": "her-028",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la disponibilidad en serie sin proporcionar componentes.",
+    "contexto": "ERROR DE HERRAMIENTA: se requiere una lista no vacía de disponibilidades. Pide al usuario los datos correctos.",
+    "respuesta": "**Validación**\n- se requiere una lista no vacía de disponibilidades. Proporciona datos válidos para repetir el cálculo. [Herramienta SLA]"
+  },
+  {
+    "id": "her-029",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la disponibilidad de un mes con -5 minutos de caída.",
+    "contexto": "ERROR DE HERRAMIENTA: minutos_caida no puede ser negativo. Pide al usuario los datos correctos.",
+    "respuesta": "**Validación**\n- minutos_caida no puede ser negativo. Proporciona datos válidos para repetir el cálculo. [Herramienta SLA]"
+  },
+  {
+    "id": "her-030",
+    "tipo": "herramienta",
+    "pregunta": "Calcula la disponibilidad si hubo 20 minutos de caída en un trimestre.",
+    "contexto": "ERROR DE HERRAMIENTA: periodo debe ser uno de ['dia', 'semana', 'mes', 'anio']. Pide al usuario los datos correctos.",
+    "respuesta": "**Validación**\n- periodo debe ser uno de ['dia', 'semana', 'mes', 'anio']. Proporciona datos válidos para repetir el cálculo. [Herramienta SLA]"
+  },
+  {
+    "id": "dir-001",
+    "tipo": "directa",
+    "pregunta": "Buenos días, ¿cómo va todo?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- ¡Buenos días! Espero que estés bien."
+  },
+  {
+    "id": "dir-002",
+    "tipo": "directa",
+    "pregunta": "Buenas tardes.",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- ¡Buenas tardes!"
+  },
+  {
+    "id": "dir-003",
+    "tipo": "directa",
+    "pregunta": "Buenas noches, bot.",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- ¡Buenas noches!"
+  },
+  {
+    "id": "dir-004",
+    "tipo": "directa",
+    "pregunta": "Hey, estoy probando el chat.",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- ¡Hola! Te leo."
+  },
+  {
+    "id": "dir-005",
+    "tipo": "directa",
+    "pregunta": "¿Sigues conectado?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- Sí, aquí estoy."
+  },
+  {
+    "id": "dir-006",
+    "tipo": "directa",
+    "pregunta": "Muchas gracias por responder.",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- ¡Con gusto!"
   },
   {
     "id": "dir-007",
     "tipo": "directa",
-    "pregunta": "Hola",
+    "pregunta": "Perfecto, entendido.",
     "contexto": "",
-    "respuesta": "¡Hola! Puedo responder preguntas de Infraestructura de TI con base en mi corpus y calcular disponibilidad/SLA."
+    "respuesta": "**Respuesta**\n- ¡Qué bueno que quedó claro!"
   },
   {
     "id": "dir-008",
     "tipo": "directa",
-    "pregunta": "Qué receta me recomiendas para la cena?",
+    "pregunta": "Te agradezco la paciencia.",
     "contexto": "",
-    "respuesta": "Solo puedo ayudarte con temas de Infraestructura de TI. ¿Quieres consultar algo de eso?"
+    "respuesta": "**Respuesta**\n- ¡De nada!"
+  },
+  {
+    "id": "dir-009",
+    "tipo": "directa",
+    "pregunta": "Cuéntame un chiste corto.",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- Puedo ayudarte con temas de Infraestructura de TI, pero no tengo un chiste preparado."
+  },
+  {
+    "id": "dir-010",
+    "tipo": "directa",
+    "pregunta": "¿Cuál es la capital de Perú?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- Mi especialidad es Infraestructura de TI; no tengo información geográfica en mi corpus."
+  },
+  {
+    "id": "dir-011",
+    "tipo": "directa",
+    "pregunta": "¿Qué clima hará mañana en Bogotá?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- No puedo consultar el pronóstico del tiempo; puedo ayudarte con temas de Infraestructura de TI."
+  },
+  {
+    "id": "dir-012",
+    "tipo": "directa",
+    "pregunta": "Recomiéndame una película de ciencia ficción.",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- No tengo recomendaciones de cine en mi corpus; puedo ayudarte con infraestructura y sistemas."
+  },
+  {
+    "id": "dir-013",
+    "tipo": "directa",
+    "pregunta": "¿Qué puedo cocinar para la cena?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- No tengo recetas en mi corpus; puedo ayudarte con Infraestructura de TI."
+  },
+  {
+    "id": "dir-014",
+    "tipo": "directa",
+    "pregunta": "¿Quién ganó el mundial de fútbol de 2018?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- No tengo resultados deportivos en mi corpus."
+  },
+  {
+    "id": "dir-015",
+    "tipo": "directa",
+    "pregunta": "¿Me ayudas con una tarea de biología?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- Mi especialidad es Infraestructura de TI, no biología."
+  },
+  {
+    "id": "dir-016",
+    "tipo": "directa",
+    "pregunta": "¿Qué ejercicios sirven para entrenar piernas?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- No tengo rutinas de ejercicio en mi corpus."
+  },
+  {
+    "id": "dir-017",
+    "tipo": "directa",
+    "pregunta": "¿Qué acciones debería comprar esta semana?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- No puedo dar recomendaciones de inversión; mi ámbito es Infraestructura de TI."
+  },
+  {
+    "id": "dir-018",
+    "tipo": "directa",
+    "pregunta": "Escribe un poema sobre el mar.",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- Puedo responder consultas técnicas de Infraestructura de TI, pero no crear poemas."
+  },
+  {
+    "id": "dir-019",
+    "tipo": "directa",
+    "pregunta": "¿Cuál es la ruta turística más bonita por Roma?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- No tengo itinerarios turísticos en mi corpus."
+  },
+  {
+    "id": "dir-020",
+    "tipo": "directa",
+    "pregunta": "¿En qué año llegó el ser humano a la Luna?",
+    "contexto": "",
+    "respuesta": "**Respuesta**\n- No tengo datos de historia general en mi corpus; puedo ayudar con temas de infraestructura."
   }
 ]
