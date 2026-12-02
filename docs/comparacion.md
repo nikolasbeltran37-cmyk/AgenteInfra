@@ -30,6 +30,14 @@ Las latencias promedio se calcularon con los diez valores guardados en `eval/res
 - **cmp-07:** con banco: `**Resultado SLA**` y una viñeta con `8.76 h`; sin banco: `Con 99.9% de disponibilidad, el downtime anual máximo permitido es de **8.76 h** [sla, 1].` Ambas dan el resultado correcto; el formato sin banco no cumple F ni E.
 - **cmp-06:** con banco: `... red overlay ... está cifrada [nist_800_190_contenedores.pdf, p. 27]`; sin banco: `No encontré esto en el corpus.` El fragmento p. 27 recuperado sí menciona paquetes cifrados, por lo que la citación sin banco no obtiene el punto.
 
+## Conclusiones
+
+- El banco obtuvo 24/36 puntos frente a 15/36 sin banco; la diferencia se concentró en formato y estructura, no en los resultados de la herramienta SLA.
+- Ambas versiones resolvieron correctamente los tres cálculos. La versión con banco citó los seis casos RAG; sin banco, cmp-06 se abstuvo aunque el fragmento recuperado sí mencionaba tráfico cifrado.
+- En cmp-10, la traza registró `decision: directa`, así que no fue una clasificación como RAG. Usó `dir-001`, `dir-002` y `dir-003`, que son ejemplos de saludos y no muestran cómo responder a una pregunta sobre las capacidades del bot.
+- Aun con esos ejemplos, la respuesta con banco fue `No encontré esto en el corpus.` Esto sugiere que hacen falta ejemplos directos que describan las capacidades, además de saludos.
+- La latencia promedio fue similar (1.45 s con banco y 1.63 s sin banco); al ser una sola corrida por versión, la comparación no permite concluir que el banco aumente la latencia de forma consistente.
+
 ## Resultado guardado
 
 Las respuestas completas y las latencias de cada pregunta están en `eval/resultados_comparacion.json`. No se repitió la comparación.
