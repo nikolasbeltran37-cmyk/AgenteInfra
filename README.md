@@ -12,7 +12,7 @@ y usa **few-shot dinámico** (ejemplos del banco elegidos por tipo de pregunta).
 ## Pasos para levantar
 1. `cp .env.example .env` y completa `TELEGRAM_BOT_TOKEN` (BotFather) y `OPENAI_API_KEY`.
 2. Pon documentos en `data/corpus/` y documenta las fuentes en `data/corpus/README.md`.
-3. `pip install -r requirements.txt` y `python -m src.rag.ingest`
+3. `pip install -r requirements.txt` y `python -m src.rag.ingest` (con la cuota gratuita de Gemini, los lotes esperan entre sí para respetar el límite de embeddings).
 4. Local: `python -m src.bot`  ·  VPS: `docker compose up -d --build` (ejecuta ingesta una vez: `docker compose run --rm agente python -m src.rag.ingest`)
 5. Pruebas: `python -m unittest discover -s tests -t .`
 
