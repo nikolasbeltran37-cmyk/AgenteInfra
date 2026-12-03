@@ -416,15 +416,15 @@
     "id": "her-010",
     "tipo": "herramienta",
     "pregunta": "Si se pierden 30 minutos en un día, calcula la disponibilidad diaria.",
-    "contexto": "RESULTADO DE HERRAMIENTA (sla): 30 min de caída en un dia equivalen a 97.916667% de disponibilidad.",
-    "respuesta": "**Resultado SLA**\n- 30 min de caída en un dia equivalen a 97.916667% de disponibilidad. [Herramienta SLA]"
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 30 min de caída en un día equivalen a 97.916667% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 30 min de caída en un día equivalen a 97.916667% de disponibilidad. [Herramienta SLA]"
   },
   {
     "id": "her-011",
     "tipo": "herramienta",
     "pregunta": "Calcula la disponibilidad semanal después de 45 minutos fuera de servicio.",
-    "contexto": "RESULTADO DE HERRAMIENTA (sla): 45 min de caída en un semana equivalen a 99.553571% de disponibilidad.",
-    "respuesta": "**Resultado SLA**\n- 45 min de caída en un semana equivalen a 99.553571% de disponibilidad. [Herramienta SLA]"
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 45 min de caída en una semana equivalen a 99.553571% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 45 min de caída en una semana equivalen a 99.553571% de disponibilidad. [Herramienta SLA]"
   },
   {
     "id": "her-012",
@@ -437,15 +437,15 @@
     "id": "her-013",
     "tipo": "herramienta",
     "pregunta": "Calcula la disponibilidad anual si hubo cinco minutos de caída en el año.",
-    "contexto": "RESULTADO DE HERRAMIENTA (sla): 5 min de caída en un anio equivalen a 99.999049% de disponibilidad.",
-    "respuesta": "**Resultado SLA**\n- 5 min de caída en un anio equivalen a 99.999049% de disponibilidad. [Herramienta SLA]"
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 5 min de caída en un año equivalen a 99.999049% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 5 min de caída en un año equivalen a 99.999049% de disponibilidad. [Herramienta SLA]"
   },
   {
     "id": "her-014",
     "tipo": "herramienta",
     "pregunta": "¿Qué disponibilidad diaria queda tras medio minuto de downtime?",
-    "contexto": "RESULTADO DE HERRAMIENTA (sla): 0.5 min de caída en un dia equivalen a 99.965278% de disponibilidad.",
-    "respuesta": "**Resultado SLA**\n- 0.5 min de caída en un dia equivalen a 99.965278% de disponibilidad. [Herramienta SLA]"
+    "contexto": "RESULTADO DE HERRAMIENTA (sla): 0.5 min de caída en un día equivalen a 99.965278% de disponibilidad.",
+    "respuesta": "**Resultado SLA**\n- 0.5 min de caída en un día equivalen a 99.965278% de disponibilidad. [Herramienta SLA]"
   },
   {
     "id": "her-015",

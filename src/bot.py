@@ -8,6 +8,7 @@ from . import config
 from .agent.agent import procesar
 
 logging.basicConfig(level=logging.INFO)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):

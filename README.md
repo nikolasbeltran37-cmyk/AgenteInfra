@@ -20,13 +20,15 @@ y usa **few-shot dinámico** (ejemplos del banco elegidos por tipo de pregunta).
 Cada pregunta se clasifica en `rag`, `herramienta` o `directa` (LLM con salida JSON y reglas de respaldo si falla).
 Según el tipo se recuperan k fragmentos, se ejecuta `sla.ejecutar` (valida entradas) o se responde directo.
 El banco se filtra por ese mismo tipo (`FEWSHOT_MODE=clasificacion`, por defecto); `similitud` es opcional para comparar.
+En modo clasificación, los ejemplos avanzan de forma rotatoria por tipo para que también lleguen al prompt los casos de error y de respuesta no encontrada.
 Cada consulta queda en `traces/traces.jsonl`.
 
 ## Separación entre banco de ejemplos y evaluación (declaración)
-Procedimiento: (1) las preguntas de `eval/eval_questions.json` y `eval/comparacion_10.json` se redactaron
-antes de crear el banco y se mantienen aparte; (2) el banco se escribió sin copiar ni reformular esas preguntas;
-(3) se ejecuta `python eval/check_leakage.py` (similitud léxica) y se revisa a mano. _(Ajusta este texto a lo que realmente hiciste.)_
+El banco y las preguntas de evaluación se mantienen en archivos separados y no se copian preguntas del banco a las evaluaciones.
+Después de preparar el banco, se revisaron las coincidencias léxicas y las páginas fuente compartidas con los ejemplos RAG;
+las preguntas que apuntaban a páginas ya usadas se sustituyeron por otras del corpus.
+Ejecuta `python eval/check_leakage.py` y `python eval/check_source_overlap.py` para repetir ambas comprobaciones.
 
 ## Evaluación
-- Recuperación: `python -m eval.run_retrieval_eval 4` (k=4) → tabla de aciertos.
+- Recuperación: se evalúa con **k = 4** (`TOP_K` de `.env`): `python -m eval.run_retrieval_eval 4` → tabla de aciertos.
 - Comparación con/sin banco: `python -m eval.run_comparison`, calificada con `eval/criterio_comparacion.md` (declarado antes de medir).

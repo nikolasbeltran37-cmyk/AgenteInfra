@@ -1,3 +1,42 @@
 [
-  {"id": "cmp-01", "pregunta": "(pregunta 1 de comparación — NO debe estar en el banco)"}
+  {
+    "id": "cmp-01",
+    "pregunta": "¿Cómo deberían relacionarse los Tiers del CSF con la metodología de gestión de riesgos de una organización?"
+  },
+  {
+    "id": "cmp-02",
+    "pregunta": "¿Por qué aumentar el intervalo de tiempo puede reducir la proporción de tiempo que se pierde en cambios de contexto?"
+  },
+  {
+    "id": "cmp-03",
+    "pregunta": "¿Cómo mejora la utilización del sistema al superponer una operación de entrada/salida con la ejecución de otro trabajo?"
+  },
+  {
+    "id": "cmp-04",
+    "pregunta": "¿Qué deben comprender los miembros de los equipos de recuperación antes de ejecutar el plan?"
+  },
+  {
+    "id": "cmp-05",
+    "pregunta": "Durante la respuesta a incidentes en contenedores, ¿por qué hay que identificar el proveedor de almacenamiento antes de examinar los archivos?"
+  },
+  {
+    "id": "cmp-06",
+    "pregunta": "¿Qué técnicas suelen usar las redes overlay para transportar de forma segura el tráfico entre contenedores?"
+  },
+  {
+    "id": "cmp-07",
+    "pregunta": "Calcula el downtime anual máximo permitido por una disponibilidad del 99.9%."
+  },
+  {
+    "id": "cmp-08",
+    "pregunta": "Calcula la disponibilidad total en serie de cinco componentes con 99.99%, 99.98%, 99.97%, 99.96% y 99.95%."
+  },
+  {
+    "id": "cmp-09",
+    "pregunta": "Calcula la disponibilidad de tres componentes redundantes en paralelo con disponibilidades de 99.8%, 99.7% y 99.6%."
+  },
+  {
+    "id": "cmp-10",
+    "pregunta": "Hola, ¿qué puedes hacer por mí?"
+  }
 ]

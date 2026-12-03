@@ -12,8 +12,8 @@ Reglas:
 - "herramienta": la pregunta pide un CÁLCULO de disponibilidad/SLA (nueves, downtime, serie, paralelo).
   Rellena "operacion" y "args" según estas operaciones:
 {sla.DESCRIPCION}
-- "rag": pregunta conceptual o técnica que se responde con documentos (arquitectura, redes, virtualización, incidentes, etc.).
-- "directa": saludos, agradecimientos, preguntas sobre qué puedes hacer o temas ajenos a infraestructura de TI.
+- "rag": pregunta conceptual o técnica que se responde con documentos (arquitectura, redes, virtualización, incidentes, etc.). Incluye preguntas del tipo "¿qué es X?" sobre cualquier concepto o sigla técnica (RAG, SLA, IaaS...), aunque estén en minúsculas o sin tildes.
+- "directa": solo saludos, agradecimientos, preguntas sobre qué puedes hacer o temas ajenos a infraestructura de TI.
 """
 
 # Reglas de respaldo por si el modelo devuelve algo inválido (decisión explicable y determinista)

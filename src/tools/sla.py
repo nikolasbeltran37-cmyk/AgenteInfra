@@ -10,6 +10,13 @@ PERIODOS_MIN = {
     "anio": 365 * 24 * 60,
 }
 
+PERIODOS_TEXTO = {
+    "dia": "un día",
+    "semana": "una semana",
+    "mes": "un mes",
+    "anio": "un año",
+}
+
 
 def _validar_disponibilidad(valor, nombre="disponibilidad"):
     if isinstance(valor, bool) or not isinstance(valor, (int, float)):
@@ -81,7 +88,7 @@ def ejecutar(operacion: str, args: dict) -> str:
     if operacion == "disponibilidad_desde_downtime":
         p = args.get("periodo", "mes")
         a = disponibilidad_desde_downtime(args["minutos_caida"], p)
-        return f"{args['minutos_caida']} min de caída en un {p} equivalen a {a}% de disponibilidad."
+        return f"{args['minutos_caida']} min de caída en {PERIODOS_TEXTO[p]} equivalen a {a}% de disponibilidad."
     if operacion == "serie":
         return f"Disponibilidad en serie de {args['disponibilidades']}: {serie(args['disponibilidades'])}%."
     if operacion == "paralelo":

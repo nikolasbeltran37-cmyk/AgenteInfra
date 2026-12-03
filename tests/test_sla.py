@@ -37,6 +37,20 @@ class TestSLA(unittest.TestCase):
         with self.assertRaises(ValueError):
             sla.ejecutar("xyz", {})
 
+    def test_ejecutar_muestra_periodos_con_articulo_correcto(self):
+        frases = {
+            "dia": "en un día",
+            "semana": "en una semana",
+            "mes": "en un mes",
+            "anio": "en un año",
+        }
+        for periodo, frase in frases.items():
+            resultado = sla.ejecutar(
+                "disponibilidad_desde_downtime",
+                {"minutos_caida": 1, "periodo": periodo},
+            )
+            self.assertIn(frase, resultado)
+
 
 if __name__ == "__main__":
     unittest.main()

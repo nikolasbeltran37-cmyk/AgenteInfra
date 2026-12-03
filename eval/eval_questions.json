@@ -1,3 +1,121 @@
 [
-  {"id": "ev-01", "pregunta": "(escribe una pregunta cuya respuesta esté en tu corpus)", "respuesta_esperada": "(respuesta)", "doc_fuente": "archivo.pdf", "ubicacion": "p. 3"}
+  {
+    "id": "ev-01",
+    "pregunta": "¿Qué caracteriza a un sistema operativo host diseñado específicamente para contenedores?",
+    "respuesta_esperada": "Es minimalista y está diseñado para ejecutar solo contenedores; desactiva otros servicios y puede usar un sistema de archivos de solo lectura y otras medidas de endurecimiento.",
+    "doc_fuente": "nist_800_190_contenedores.pdf",
+    "ubicacion": "p. 7"
+  },
+  {
+    "id": "ev-02",
+    "pregunta": "¿Por qué NIST recomienda no habilitar SSH ni herramientas de administración remota dentro de los contenedores?",
+    "respuesta_esperada": "Porque el acceso remoto modifica el contenedor, rompe el principio de inmutabilidad y aumenta su exposición a ataques de red; la administración debe hacerse desde el host o mediante las API del runtime.",
+    "doc_fuente": "nist_800_190_contenedores.pdf",
+    "ubicacion": "p. 32"
+  },
+  {
+    "id": "ev-03",
+    "pregunta": "¿Qué recomienda NIST para administrar las versiones de los componentes del sistema operativo host?",
+    "respuesta_esperada": "Implementar prácticas y herramientas para validar las versiones de los componentes que proporcionan la administración y funcionalidad del sistema operativo base.",
+    "doc_fuente": "nist_800_190_contenedores.pdf",
+    "ubicacion": "p. 39"
+  },
+  {
+    "id": "ev-04",
+    "pregunta": "Si un seguidor de Raft deja de recibir comunicación durante el tiempo de elección, ¿qué hace para buscar líder?",
+    "respuesta_esperada": "Aumenta su término, pasa a candidato, vota por sí mismo y envía solicitudes de voto a los demás servidores.",
+    "doc_fuente": "raft_consenso.pdf",
+    "ubicacion": "p. 6"
+  },
+  {
+    "id": "ev-05",
+    "pregunta": "¿En qué condiciones debe un servidor Raft conceder su voto a un candidato?",
+    "respuesta_esperada": "Si todavía no votó por otro candidato en ese término (o ya votó por ese mismo candidato) y el registro del candidato está al menos tan actualizado como el suyo.",
+    "doc_fuente": "raft_consenso.pdf",
+    "ubicacion": "p. 4"
+  },
+  {
+    "id": "ev-06",
+    "pregunta": "¿Qué factores se consideran para establecer la prioridad de recuperación de un sistema?",
+    "respuesta_esperada": "La criticidad del proceso de negocio, los impactos de una interrupción, el tiempo de inactividad tolerable y los recursos del sistema.",
+    "doc_fuente": "nist_800_34_contingencia.pdf",
+    "ubicacion": "p. 33"
+  },
+  {
+    "id": "ev-07",
+    "pregunta": "En OSTEP, ¿a qué se refiere el espacio de direcciones de un proceso?",
+    "respuesta_esperada": "A la memoria que ese proceso puede direccionar.",
+    "doc_fuente": "ostep_virtualizacion1.pdf",
+    "ubicacion": "p. 2"
+  },
+  {
+    "id": "ev-08",
+    "pregunta": "¿Qué separación de componentes permitió a App Engine escalar automáticamente y ofrecer alta disponibilidad?",
+    "respuesta_esperada": "Separar una capa de cómputo sin estado de una capa de almacenamiento con estado.",
+    "doc_fuente": "berkeley_serverless.pdf",
+    "ubicacion": "p. 3"
+  },
+  {
+    "id": "ev-09",
+    "pregunta": "¿Cómo se calcula el cobro de los recursos de cómputo en el modelo serverless descrito?",
+    "respuesta_esperada": "Se cobra según los recursos realmente utilizados, por ejemplo el tiempo de ejecución, en lugar de cobrar por la capacidad de infraestructura asignada, como el tamaño o número de máquinas virtuales.",
+    "doc_fuente": "berkeley_serverless.pdf",
+    "ubicacion": "p. 6"
+  },
+  {
+    "id": "ev-10",
+    "pregunta": "¿Por qué NIST recomienda herramientas de vulnerabilidades diseñadas para contenedores?",
+    "respuesta_esperada": "Porque las herramientas tradicionales pueden no ajustarse al modelo de contenedores y pasar por alto vulnerabilidades en sus imágenes.",
+    "doc_fuente": "nist_800_190_contenedores.pdf",
+    "ubicacion": "p. 7"
+  },
+  {
+    "id": "ev-11",
+    "pregunta": "¿Qué capacidades debería tener una solución de seguridad dedicada para contenedores mientras están ejecutándose?",
+    "respuesta_esperada": "Prevenir, detectar y responder a amenazas dirigidas a los contenedores durante la ejecución.",
+    "doc_fuente": "nist_800_190_contenedores.pdf",
+    "ubicacion": "p. 8"
+  },
+  {
+    "id": "ev-12",
+    "pregunta": "¿Qué situaciones pueden servir como criterio para activar un plan de contingencia?",
+    "respuesta_esperada": "La magnitud del daño, la criticidad del sistema para la misión de la organización o una interrupción que se espere que supere el RTO.",
+    "doc_fuente": "nist_800_34_contingencia.pdf",
+    "ubicacion": "p. 50"
+  },
+  {
+    "id": "ev-13",
+    "pregunta": "¿Qué limitación señala NIST sobre usar correo electrónico para notificar al personal de recuperación?",
+    "respuesta_esperada": "No se puede garantizar que el mensaje llegue, sea reconocido o llegue a leerse.",
+    "doc_fuente": "nist_800_34_contingencia.pdf",
+    "ubicacion": "p. 51"
+  },
+  {
+    "id": "ev-14",
+    "pregunta": "¿Cuál es el resultado de la evaluación inicial de impacto en el proceso de gestión de riesgos de identidad?",
+    "respuesta_esperada": "Un nivel de impacto combinado (bajo, moderado o alto) para cada grupo de usuarios.",
+    "doc_fuente": "nist_800_63_identidad.pdf",
+    "ubicacion": "p. 35"
+  },
+  {
+    "id": "ev-15",
+    "pregunta": "¿Qué diferencia hay entre los niveles IAL y AAL de NIST?",
+    "respuesta_esperada": "IAL mide la solidez de la comprobación de identidad; AAL mide la solidez de la autenticación y su vínculo con la persona.",
+    "doc_fuente": "nist_800_63_identidad.pdf",
+    "ubicacion": "p. 43"
+  },
+  {
+    "id": "ev-16",
+    "pregunta": "¿Qué mediciones utiliza una raíz de confianza para verificar la integridad de una plataforma?",
+    "respuesta_esperada": "Mide el firmware, el software y la configuración antes de ejecutarlos, guarda las mediciones en una raíz de confianza de hardware y comprueba que coincidan con los valores esperados.",
+    "doc_fuente": "nist_800_190_contenedores.pdf",
+    "ubicacion": "p. 40"
+  },
+  {
+    "id": "ev-17",
+    "pregunta": "¿Cómo ayuda la microsegmentación a limitar el movimiento lateral de un intruso?",
+    "respuesta_esperada": "Acerca el punto de aplicación de políticas al recurso o a los datos y puede usar firewalls virtuales para impedir accesos no autorizados.",
+    "doc_fuente": "zta_survey.pdf",
+    "ubicacion": "p. 6"
+  }
 ]

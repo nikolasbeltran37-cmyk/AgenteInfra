@@ -10,6 +10,7 @@ import math
 from .. import config, llm
 
 TIPOS = ("rag", "herramienta", "directa")
+_rotacion_por_tipo = {}
 
 
 def cargar_banco(path=None):
@@ -18,9 +19,16 @@ def cargar_banco(path=None):
 
 
 def por_clasificacion(banco, tipo, n):
-    """Criterio activo por defecto: toma n ejemplos del banco cuyo 'tipo' coincide."""
+    """Toma n ejemplos del tipo solicitado, avanzando por el banco en cada llamada."""
     candidatos = [e for e in banco if e["tipo"] == tipo]
-    return candidatos[:n]
+    if not candidatos or n <= 0:
+        return []
+
+    cantidad = min(n, len(candidatos))
+    inicio = _rotacion_por_tipo.get(tipo, 0)
+    seleccion = [candidatos[(inicio + i) % len(candidatos)] for i in range(cantidad)]
+    _rotacion_por_tipo[tipo] = (inicio + cantidad) % len(candidatos)
+    return seleccion
 
 
 def _coseno(a, b):
